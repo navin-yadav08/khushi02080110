@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Private Gift</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      font-family: "SF Mono", "Menlo", "Consolas", monospace;
+      color: #e8eefc;
+      transition: opacity 0.45s ease;
+    }
+    #lock-screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .lock-box {
+      width: min(88vw, 330px);
+      padding: 28px 24px;
+      border: 1px solid rgba(220, 235, 255, 0.22);
+      border-radius: 14px;
+      background: rgba(12, 14, 20, 0.92);
+      box-shadow: 0 0 32px rgba(180, 210, 255, 0.08);
+      text-align: center;
+    }
+    .lock-title {
+      font-size: 15px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      color: #f0f5ff;
+    }
+    #passcode-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(220, 235, 255, 0.28);
+      background: #050608;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      text-align: center;
+      letter-spacing: 0.15em;
+      outline: none;
+    }
+    #passcode-input:focus {
+      border-color: rgba(220, 235, 255, 0.72);
+    }
+    #unlock-btn {
+      margin-top: 14px;
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      background: #e8eefc;
+      color: #050608;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    #lock-error {
+      margin-top: 10px;
+      min-height: 16px;
+      font-size: 12px;
+      color: #ff7b89;
+    }
+  </style>
+</head>
+<body>
+  <div id="lock-screen">
+    <form class="lock-box" id="lock-form" autocomplete="off">
+      <div class="lock-title">Enter Secret Passcode</div>
+      <input id="passcode-input" type="password" inputmode="numeric" placeholder="••••" autofocus required />
+      <button id="unlock-btn" type="submit">Unlock</button>
+      <div id="lock-error"></div>
+    </form>
+  </div>
+
+  <canvas id="wallpaper" aria-label="Living ASCII Portrait Wallpaper"></canvas>
+  <script>
+    // Change this passcode anytime you want:
+    window.PORTRAIT_PASSCODE = '0208';
+  </script>
+  <script src="portrait-data.js"></script>
+  <script src="wallpaper.js"></script>
+</body>
+</html>
